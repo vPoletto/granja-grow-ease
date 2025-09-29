@@ -60,7 +60,7 @@ export default function Vendas() {
 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [filtroData, setFiltroData] = useState<Date>();
-  const [filtroProduto, setFiltroProduto] = useState<string>("");
+  const [filtroProduto, setFiltroProduto] = useState<string>("all");
   const [filtroCliente, setFiltroCliente] = useState<string>("");
 
   const [formData, setFormData] = useState({
@@ -122,7 +122,7 @@ export default function Vendas() {
   const vendasFiltradas = vendas.filter(venda => {
     const matchData = !filtroData || 
       venda.date.toDateString() === filtroData.toDateString();
-    const matchProduto = !filtroProduto || venda.produto === filtroProduto;
+    const matchProduto = !filtroProduto || filtroProduto === "all" || venda.produto === filtroProduto;
     const matchCliente = !filtroCliente || 
       venda.cliente.toLowerCase().includes(filtroCliente.toLowerCase());
     
@@ -324,7 +324,7 @@ export default function Vendas() {
                   <SelectValue placeholder="Todos os produtos" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Todos os produtos</SelectItem>
+                  <SelectItem value="all">Todos os produtos</SelectItem>
                   {produtos.map(produto => (
                     <SelectItem key={produto} value={produto}>{produto}</SelectItem>
                   ))}
@@ -346,7 +346,7 @@ export default function Vendas() {
                 variant="outline" 
                 onClick={() => {
                   setFiltroData(undefined);
-                  setFiltroProduto("");
+                  setFiltroProduto("all");
                   setFiltroCliente("");
                 }}
               >
