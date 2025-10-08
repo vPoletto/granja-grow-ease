@@ -37,7 +37,7 @@ export function AppSidebar() {
   const getNavCls = ({ isActive }: { isActive: boolean }) =>
     isActive 
       ? "bg-primary text-primary-foreground font-medium shadow-md" 
-      : "text-foreground hover:bg-secondary hover:text-secondary-foreground transition-colors";
+      : "text-primary hover:bg-primary/10 transition-colors";
 
   const isCollapsed = state === "collapsed";
 
